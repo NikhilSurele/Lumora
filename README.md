@@ -1,7 +1,3 @@
-Yes. I’ll remove the **entire “Local Setup & Installation” section**, including prerequisites, installation commands, environment variables, migrations, and startup instructions.
-
-Everything else will remain in the README.
-
 # 🌌 Lumora
 
 ### Build Your Universe. Discover Your Next Step.
