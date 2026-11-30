@@ -1,142 +1,103 @@
 # 🌌 Lumora
-
 ### Build Your Universe. Discover Your Next Step.
 
-**Lumora** is a full-stack web platform that helps users create and organize structured digital workspaces called *Universes*. It transforms workspace information into meaningful summaries and personalized next-step recommendations, helping users understand their progress and decide what to do next.
+Lumora is an interactive, AI-powered gaming experience built around a personalized virtual universe. It combines a Godot-based game client, backend services, and a centralized AI layer featuring Lumi, the player's AI companion.
+
+The project focuses on building an immersive environment where gameplay and AI-driven interactions work together.
 
 ---
 
-## 🌌 About Lumora
+## 🏗️ Project Architecture
 
-Traditional workspace platforms primarily focus on storing and organizing information. Lumora aims to go beyond that by helping users extract insights and identify actionable next steps.
+Lumora follows a modular architecture with three primary components:
 
-The platform revolves around three core concepts:
+- **Game Client:** A Godot-based application responsible for rendering the world, player interactions, gameplay mechanics, and UI.
+- **Backend Services:** Handles authentication, player data, game state, persistence, and communication between system components.
+- **Lumi AI Layer:** Manages AI orchestration, conversations, contextual understanding, memory, and personalized interactions.
 
-- **Universe:** A structured digital workspace for organizing information.
-- **UniverseSummary:** A summarized representation of a Universe and its information.
-- **JourneyRecommendation:** Personalized suggestions that help users identify their next steps.
-
-### Key Features
-
-- Secure OAuth 2.0 authentication and session management.
-- Modular Universe creation and management.
-- Automated Universe summaries.
-- Personalized Journey Recommendations.
-- Relational data management using PostgreSQL.
-- Version-controlled database migrations.
+Shared contracts and infrastructure support communication and consistency across these components.
 
 ---
 
-## 🏗️ System Architecture
+## 🚀 Development Roadmap
 
-Lumora follows a layered architecture that separates frontend interactions, authentication, backend business logic, and database operations.
+Development is organized into focused Agile sprints, with each sprint establishing the foundation for subsequent implementation.
 
-```
-flowchart TD
-    A["Frontend Client"] --> B["API Gateway<br/>Routing & OAuth 2.0"]
-    B --> C["Backend Application<br/>Python"]
-    C --> D["SQLAlchemy ORM"]
-    D --> E[("PostgreSQL Database")]
-    F["Alembic Migrations"] --> E
-```
+### Sprint 1 — Exploration & Foundation
+**Status: ✅ Completed**
 
-### Architecture Layers
+**Goal:** Understand the technologies, establish a shared understanding of Lumora's lore, and develop an initial simplified system architecture.
 
-| Layer           | Responsibility                                                                                          |
-| --------------- | ------------------------------------------------------------------------------------------------------- |
-| Frontend Client | User interface, authentication interactions, and workspace management.                                  |
-| API Gateway     | Request routing, OAuth 2.0 integration, session and token validation.                                   |
-| Backend         | Application logic, Universe management, summaries, and recommendations.                                 |
-| Database        | Persistent relational storage using PostgreSQL and SQLAlchemy, with Alembic managing schema migrations. |
+Key objectives:
+- Explore and understand the technologies involved.
+- Understand Lumora's lore, world, gameplay, and overall vision.
+- Identify the major system components and their responsibilities.
+- Develop a simplified high-level architecture.
 
-### Core Database Relationships
+### Sprint 2 — Architecture & Prototyping
+**Status: Completed
 
-```
-erDiagram
-    UNIVERSE ||--o{ UNIVERSE_SUMMARY : has
-    UNIVERSE ||--o{ JOURNEY_RECOMMENDATION : has
+**Goal:** Establish the overall system architecture and validate important technical decisions through prototyping.
 
-    UNIVERSE {
-        uuid id PK
-        string name
-    }
-    UNIVERSE_SUMMARY {
-        uuid id PK
-        uuid universe_id FK
-        text summary
-    }
-    JOURNEY_RECOMMENDATION {
-        uuid id PK
-        uuid universe_id FK
-        text recommendation
-    }
-```
+Key objectives:
+- Design the overall system architecture.
+- Define communication boundaries between components.
+- Collect and organize game sprites and visual assets.
+- Prototype architectural patterns and technical approaches.
+- Validate selected patterns before integrating them into the main implementation.
 
-*Note: This illustrates the conceptual relationships. Refer to the actual SQLAlchemy models for the implemented schema.*
+### Sprint 3 — Core Implementation
+**Status: In Progress**
 
----
+**Goal:** Establish the foundational authentication and communication systems while bringing the first playable experience to life.
 
-## 🚀 Agile Development & Sprint Roadmap
-
-Lumora follows an Agile development methodology, delivering functionality through iterative development sprints.
-
-| Sprint   | Status         | Deliverables                                                                           |
-| -------- | -------------- | -------------------------------------------------------------------------------------- |
-| Sprint 1 | ✅ Completed    | System architecture, API Gateway, OAuth 2.0, session management, frontend scaffolding. |
-| Sprint 2 | ✅ Completed    | PostgreSQL schema, SQLAlchemy models, Alembic setup, frontend-backend integration.     |
-| Sprint 3 | 🟠 In Progress | End-to-end integration, API testing, performance optimization, deployment readiness.   |
-
-### Current Sprint 3 Objectives
-
-- Complete end-to-end feature integration.
-- Perform API and database testing.
-- Resolve integration issues.
-- Optimize application performance.
-- Prepare the application for deployment.
+Key objectives:
+- Implement authentication using the access-token and refresh-token pattern.
+- Establish communication between the Godot client and Lumi AI layer.
+- Complete the first iteration of the Intro World.
+- Prototype keyword-based search functionality.
 
 ---
 
 ## 📁 Repository Structure
 
-The repository maintains separate directories for the application, documentation, tests, and individual team contributions.
-
-```
+```text
 Lumora/
-├── frontend/
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   └── main.py
-│   ├── alembic/
-│   └── requirements.txt
-├── docs/
-├── tests/
-├── team/
-│   ├── Pratham/
-│   ├── teammate-2/
-│   └── teammate-3/
-├── .env.example
-├── .gitignore
-└── README.md
+├── apps/
+│   └── game/             # Godot game client
+│
+├── services/
+│   ├── backend/          # Backend services
+│   └── ai/               # Lumi AI layer
+│
+├── packages/
+│   ├── contracts/        # Shared API and event contracts
+│   └── shared-config/    # Shared configurations
+│
+├── infrastructure/       # Deployment and infrastructure
+│
+├── docs/                 # Technical and design documentation
+│
+├── Lumora-ai-v1/         # AI application
+│
+└── docker-compose.yml
 ```
-
-*The directory tree is illustrative and should be adjusted to match the actual repository.*
 
 ---
 
-## 🧰 Technology Stack
+## 🎯 Development Philosophy
 
-| Category                 | Technologies               |
-| ------------------------ | -------------------------- |
-| Frontend                 | Project frontend framework |
-| Authentication & Gateway | OAuth 2.0, API Gateway     |
-| Backend                  | Python                     |
-| ORM                      | SQLAlchemy                 |
-| Database                 | PostgreSQL                 |
-| Migrations               | Alembic                    |
+Lumora is being developed incrementally, prioritizing architectural clarity and technical validation before large-scale implementation.
+
+Each sprint aims to:
+- Establish clear technical foundations.
+- Validate architectural decisions through prototypes.
+- Maintain modularity and separation of responsibilities.
+- Build toward an integrated and scalable experience.
+
+---
+
+**Lumora — Build Your Universe. Discover Your Next Step.**
 | Version Control          | Git, GitHub                |
 | Methodology              | Agile / Scrum              |
 
